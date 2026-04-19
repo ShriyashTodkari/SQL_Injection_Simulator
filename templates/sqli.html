@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Injection Demo</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #1a1a2e; color: #eee; min-height: 100vh; }
+
+        .navbar {
+            background: #e74c3c;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .navbar h1 { font-size: clamp(16px, 4vw, 22px); color: white; }
+        .navbar a { color: white; text-decoration: none; background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 5px; }
+
+        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+
+        .card {
+            background: #16213e;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid #0f3460;
+        }
+
+        .card h2 { color: #e74c3c; margin-bottom: 15px; }
+        .card h3 { color: #f39c12; margin-bottom: 10px; }
+        .card p  { color: #aaa; line-height: 1.7; margin-bottom: 10px; }
+
+        label { display: block; margin-bottom: 5px; color: #ccc; font-size: 14px; }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 10px 14px;
+            background: #0f3460;
+            border: 1px solid #e74c3c;
+            border-radius: 5px;
+            color: white;
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-family: 'Courier New', monospace;
+        }
+        button {
+            padding: 10px 28px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+        }
+        button:hover { background: #c0392b; }
+
+        .query-box {
+            background: #0d0d0d;
+            border-left: 4px solid #e74c3c;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #e74c3c;
+            word-break: break-all;
+            margin-top: 15px;
+        }
+
+        .success-box {
+            background: #1e3a1e;
+            border: 2px solid #27ae60;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        .success-box h3 { color: #27ae60; margin-bottom: 10px; }
+
+        .error-box {
+            background: #3a1e1e;
+            border: 2px solid #e74c3c;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            color: #e74c3c;
+        }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th { background: #27ae60; color: white; padding: 8px 12px; text-align: left; }
+        td { padding: 8px 12px; border-bottom: 1px solid #2d4a2d; color: #ccc; font-size: 13px; }
+        tr:hover td { background: #1a3a1a; }
+
+        .payloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-top: 10px; }
+        .payload-item {
+            background: #0f3460;
+            border-radius: 6px;
+            padding: 12px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: border 0.2s;
+        }
+        .payload-item:hover { border-color: #e74c3c; }
+        .payload-item code { color: #e74c3c; font-size: 13px; display: block; margin-bottom: 5px; }
+        .payload-item small { color: #888; font-size: 12px; }
+
+        .safe-box {
+            background: #1a2a3a;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .safe-box code { color: #3498db; font-family: 'Courier New', monospace; font-size: 13px; }
+
+        .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .badge-danger { background: #e74c3c; color: white; }
+        .badge-safe   { background: #27ae60; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <h1>💉 SQL Injection Vulnerability Demo</h1>
+    <a href="/login">← Back to Login</a>
+</div>
+
+<div class="container">
+
+    <!-- What is SQL Injection -->
+    <div class="card">
+        <h2>🔍 What is SQL Injection?</h2>
+        <p>SQL Injection happens when user input is directly inserted into a SQL query without sanitization. An attacker can manipulate the query to bypass authentication, dump data, or destroy the database.</p>
+        <p><span class="badge badge-danger">VULNERABLE</span> This login form uses string concatenation — try the payloads below!</p>
+    </div>
+
+    <!-- Vulnerable Login Form -->
+    <div class="card">
+        <h2>❌ Vulnerable Login (SQL Injection)</h2>
+        <p>The query built from your input:</p>
+        <div class="query-box">
+            SELECT * FROM users WHERE username='<b>[your input]</b>' AND password='<b>[your input]</b>'
+        </div>
+
+        <form method="POST" style="margin-top: 20px;">
+            <label>Username</label>
+            <input type="text" name="username" id="usr" placeholder="Try: admin' --" value="{{ request.form.get('username', '') }}">
+            <label>Password</label>
+            <input type="text" name="password" id="pwd" placeholder="Try: anything" value="{{ request.form.get('password', '') }}">
+            <button type="submit">Attempt Login</button>
+        </form>
+
+        {% if query %}
+        <div class="query-box">
+            <strong>⚡ Executed Query:</strong><br>{{ query }}
+        </div>
+        {% endif %}
+
+        {% if success %}
+        <div class="success-box">
+            <h3>🚨 SQL Injection Successful! Logged in without valid credentials!</h3>
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Username</th><th>Password</th><th>Role</th><th>Email</th></tr>
+                </thead>
+                <tbody>
+                    {% for row in result %}
+                    <tr>
+                        {% for col in row %}<td>{{ col }}</td>{% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% elif error %}
+        <div class="error-box">⚠️ {{ error }}</div>
+        {% endif %}
+    </div>
+
+    <!-- Attack Payloads -->
+    <div class="card">
+        <h3>💣 Try These Attack Payloads</h3>
+        <p>Click a payload to auto-fill the form:</p>
+        <div class="payloads">
+            <div class="payload-item" onclick="fill(`admin' --`, `anything`)">
+                <code>admin' --</code>
+                <small>Bypass password check for admin</small>
+            </div>
+            <div class="payload-item" onclick="fill(`' OR '1'='1' --`, `x`)">
+                <code>' OR '1'='1' --</code>
+                <small>Always-true condition — dumps all users</small>
+            </div>
+            <div class="payload-item" onclick="fill(`' OR 1=1 --`, `x`)">
+                <code>' OR 1=1 --</code>
+                <small>Login as first user in DB</small>
+            </div>
+            <div class="payload-item" onclick="fill(`user' --`, `anything`)">
+                <code>user' --</code>
+                <small>Bypass password for regular user</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- How to Fix -->
+    <div class="card">
+        <h2>✅ How to Fix — Use Parameterised Queries</h2>
+        <p><span class="badge badge-danger">VULNERABLE</span> String concatenation:</p>
+        <div class="query-box">
+            query = "SELECT * FROM users WHERE username='" + username + "' AND password='" + password + "'"<br>
+            cursor.execute(query)
+        </div>
+
+        <p style="margin-top:15px;"><span class="badge badge-safe">SAFE</span> Parameterised query:</p>
+        <div class="safe-box">
+            <code>
+                query = "SELECT * FROM users WHERE username=? AND password=?"<br>
+                cursor.execute(query, (username, password))
+            </code>
+        </div>
+        <p style="margin-top:10px;">The <code style="color:#3498db;">?</code> placeholders ensure user input is treated as data, never as SQL code.</p>
+    </div>
+
+</div>
+
+<script>
+function fill(usr, pwd) {
+    document.getElementById('usr').value = usr;
+    document.getElementById('pwd').value = pwd;
+}
+</script>
+
+</body>
+</html>

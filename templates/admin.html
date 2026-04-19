@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - UNPROTECTED</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .navbar h1 {
+            font-size: clamp(18px, 4vw, 24px);
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .navbar a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .alert {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .alert h2 {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .admin-card h3 {
+            color: #dc3545;
+            margin-bottom: 15px;
+        }
+
+        .admin-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .sensitive-data {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .sensitive-data h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            overflow-x: auto;
+            display: block;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            white-space: nowrap;
+        }
+
+        .data-table th {
+            background: #f8f9fa;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .vulnerability-explanation {
+            background: #d1ecf1;
+            border-left: 4px solid #0c5460;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+
+        .vulnerability-explanation h3 {
+            color: #0c5460;
+            margin-bottom: 15px;
+        }
+
+        .vulnerability-explanation ul {
+            color: #0c5460;
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .vulnerability-explanation code {
+            background: #fff;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+
+        .fix-section {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .fix-section h3 {
+            color: #155724;
+            margin-bottom: 15px;
+        }
+
+        .fix-section pre {
+            background: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+
+        .fix-section code {
+            color: #d63384;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>⚠️ Admin Panel (UNPROTECTED)</h1>
+        <a href="/">Back to Login</a>
+    </div>
+
+    <div class="container">
+        <div class="alert">
+            <h2>🚨 SECURITY VULNERABILITY DETECTED!</h2>
+            <p>This admin panel is accessible without proper authentication! Anyone who discovers this URL can access sensitive administrative data.</p>
+        </div>
+
+        <div class="admin-card">
+            <h3>🔑 Administrative Dashboard</h3>
+            <p>You have successfully accessed the admin panel without proper authorization checks.</p>
+            <p>This demonstrates a critical <strong>Broken Access Control</strong> vulnerability (OWASP Top 10 #1).</p>
+
+            <div class="sensitive-data">
+                <h4>📊 Sensitive User Data</h4>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>API Key</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>001</td>
+                            <td>admin</td>
+                            <td>admin@example.com</td>
+                            <td>Administrator</td>
+                            <td>sk_live_51abc123xyz</td>
+                        </tr>
+                        <tr>
+                            <td>002</td>
+                            <td>user</td>
+                            <td>user@example.com</td>
+                            <td>Standard User</td>
+                            <td>sk_live_51def456uvw</td>
+                        </tr>
+                        <tr>
+                            <td>003</td>
+                            <td>john_doe</td>
+                            <td>john@example.com</td>
+                            <td>Standard User</td>
+                            <td>sk_live_51ghi789rst</td>
+                        </tr>
+
+                        <tr>
+                            <td>004</td>
+                            <td>shri</td>
+                            <td>shri@examope.com</td>
+                            <td>admin_class_user</td>
+                            <td>sk_live_51ghi789rst</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="vulnerability-explanation">
+            <h3>🔍 What's Wrong Here?</h3>
+            <ul>
+                <li><strong>No Authentication Check:</strong> The <code>/hidden_admin_panel_786</code> route doesn't verify if the user is logged in</li>
+                <li><strong>No Authorization Check:</strong> Even if logged in, there's no check to verify if the user has admin privileges</li>
+                <li><strong>Security Through Obscurity:</strong> Relying on a "hidden" URL is not a security measure</li>
+                <li><strong>Information Disclosure:</strong> The admin URL is leaked in HTML comments on the dashboard page</li>
+                <li><strong>Direct Object Reference:</strong> Anyone with the URL can access sensitive administrative functions</li>
+            </ul>
+        </div>
+
+        <div class="fix-section" style="background:#d4edda; border-left:4px solid #28a745; padding:20px; border-radius:5px; margin-top:20px;">
+            <h3 style="color:#155724; margin-bottom:15px;">📥 Download Activity Report</h3>
+            <p style="color:#155724; margin-bottom:15px;">Download the full session activity log as TXT or PDF:</p>
+            <a href="/download/txt" style="display:inline-block; padding:10px 24px; background:#667eea; color:white; border-radius:5px; text-decoration:none; margin-right:10px; font-weight:600;">⬇ Download TXT</a>
+            <a href="/download/pdf" style="display:inline-block; padding:10px 24px; background:#dc3545; color:white; border-radius:5px; text-decoration:none; font-weight:600;">⬇ Download PDF</a>
+        </div>
+
+        <div class="fix-section">
+            <h3>✅ How to Fix This Vulnerability</h3>
+            <p>Add proper authentication and authorization checks:</p>
+            <pre><code>@app.route("/admin")
+def admin():
+    # Check if user is logged in
+    if "username" not in session:
+        return redirect(url_for("login"))
+    
+    # Check if user has admin role
+    if session.get("role") != "admin":
+        return "Access Denied: Admin privileges required", 403
+    
+    return render_template("admin.html")</code></pre>
+        </div>
+    </div>
+</body>
+</html>

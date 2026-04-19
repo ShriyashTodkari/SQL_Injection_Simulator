@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Database
+users.db
+
+# Reports (generated files)
+reports/
+
+# Virtual environment
+venv/
+env/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Kiro IDE folder (do not push)
+Kiro/
+
+# Node modules
+node_modules/
+package-lock.json
